@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://example.org/meteo"
+           xmlns="http://example.org/meteo"
+           elementFormDefault="qualified">
+
+  <xs:simpleType name="DatePattern">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\d{4}-\d{1,2}-\d{1,2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TemperatureType">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="-50"/>
+      <xs:maxInclusive value="60"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="ville">
+    <xs:complexType>
+      <xs:sequence/>
+      <xs:attribute name="nom" type="xs:string" use="required"/>
+      <xs:attribute name="temperature" type="TemperatureType" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="mesure">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="ville" minOccurs="1" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="date" type="DatePattern" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="meteo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="mesure" minOccurs="1" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
